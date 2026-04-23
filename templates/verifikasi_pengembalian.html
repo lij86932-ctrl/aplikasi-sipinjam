@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Verifikasi Pengembalian{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-2">
+                <i class="fas fa-clipboard-check me-2 text-warning"></i>Verifikasi Pengembalian
+            </h2>
+            <p class="text-muted mb-0">Setujui pengembalian barang dari guru</p>
+        </div>
+        <a href="{{ url_for('barang') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Kembali
+        </a>
+    </div>
+
+    <div class="row">
+        {% for item in pending_returns %}
+        <div class="col-md-6 mb-4">
+            <div class="card border-warning shadow-sm h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Menunggu Verifikasi</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong><i class="fas fa-user me-2"></i>Guru:</strong><br>
+                        <span class="ms-4">{{ item.nama_guru }}</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong><i class="fas fa-box me-2"></i>Barang:</strong><br>
+                        <span class="ms-4">{{ item.nama_barang }}</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong><i class="fas fa-cubes me-2"></i>Jumlah:</strong><br>
+                        <span class="ms-4">{{ item.jumlah }} unit</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong><i class="fas fa-calendar me-2"></i>Diajukan:</strong><br>
+                        <span class="ms-4">{{ item.created_at.strftime('%d/%m/%Y %H:%M') }}</span>
+                    </div>
+                </div>
+                <div class="card-footer bg-white">
+                    <form method="POST" action="{{ url_for('proses_verifikasi_pengembalian', id=item.id_peminjaman) }}">
+                        <button type="submit" class="btn btn-success w-100" onclick="return confirm('Setujui pengembalian ini? Stok akan otomatis bertambah.')">
+                            <i class="fas fa-check-circle me-2"></i>Setujui & Tambah Stok
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-success text-center py-5">
+                <i class="fas fa-check-circle fa-3x mb-3 d-block text-success"></i>
+                <h5>Tidak ada pengajuan pengembalian yang menunggu</h5>
+                <p class="text-muted mb-0">Semua pengembalian sudah diverifikasi</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

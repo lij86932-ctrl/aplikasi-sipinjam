@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome-section animated fadeIn">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3"><i class="fas fa-hand-wave me-2"></i>Selamat Datang di SiPinjam Sekolah</h1>
+            <p class="lead text-white-50">Kelola dan pantau peminjaman barang sekolah dengan mudah dan cepat</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 mb-5">
+    {% if session.user_type == 'admin' %}
+    <div class="col-md-4 mb-3"><div class="card stat-card bg-gradient-success animated fadeInLeft"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><div><p class="mb-1 text-white-50">Total Barang</p><h3 class="mb-0 text-white fw-bold">{{ total_barang }}</h3></div><i class="fas fa-box fa-3x text-white-50"></i></div></div></div></div>
+    <div class="col-md-4 mb-3"><div class="card stat-card bg-gradient-warning animated fadeInLeft" style="animation-delay: 0.1s"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><div><p class="mb-1 text-white-50">Menunggu Persetujuan</p><h3 class="mb-0 text-white fw-bold">{{ pending_approval }}</h3></div><i class="fas fa-clock fa-3x text-white-50"></i></div></div></div></div>
+    <div class="col-md-4 mb-3"><div class="card stat-card bg-gradient-info animated fadeInLeft" style="animation-delay: 0.2s"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><div><p class="mb-1 text-white-50">Sedang Dipinjam</p><h3 class="mb-0 text-white fw-bold">{{ aktif_dipinjam }}</h3></div><i class="fas fa-hand-holding fa-3x text-white-50"></i></div></div></div></div>
+    {% else %}
+    <div class="col-md-4 mb-3"><div class="card stat-card bg-gradient-primary animated fadeInLeft"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><div><p class="mb-1 text-white-50">Total Peminjaman</p><h3 class="mb-0 text-white fw-bold">{{ total_pinjaman }}</h3></div><i class="fas fa-clipboard-list fa-3x text-white-50"></i></div></div></div></div>
+    <div class="col-md-4 mb-3"><div class="card stat-card bg-gradient-success animated fadeInLeft" style="animation-delay: 0.1s"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><div><p class="mb-1 text-white-50">Sedang Dipinjam</p><h3 class="mb-0 text-white fw-bold">{{ sedang_dipinjam }}</h3></div><i class="fas fa-hand-holding fa-3x text-white-50"></i></div></div></div></div>
+    <div class="col-md-4 mb-3"><div class="card stat-card bg-gradient-info animated fadeInLeft" style="animation-delay: 0.2s"><div class="card-body"><div class="d-flex justify-content-between align-items-center"><div><p class="mb-1 text-white-50">Aksi Cepat</p><h5 class="mb-0 text-white fw-bold">Ajukan Pinjam</h5></div><i class="fas fa-plus-circle fa-3x text-white-50"></i></div></div></div></div>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-12"><h4 class="mb-4 fw-bold">Menu Cepat</h4></div>
+    {% if session.user_type == 'admin' %}
+    <div class="col-md-4 mb-4"><a href="{{ url_for('barang') }}" class="text-decoration-none"><div class="card action-card h-100 animated fadeInUp"><div class="card-body text-center p-4"><i class="fas fa-box fa-3x text-primary mb-3"></i><h5 class="card-title">Kelola Barang</h5><p class="card-text text-muted">Tambah, edit, atau hapus data barang</p></div></div></a></div>
+    <div class="col-md-4 mb-4"><a href="{{ url_for('persetujuan') }}" class="text-decoration-none"><div class="card action-card h-100 animated fadeInUp" style="animation-delay: 0.1s"><div class="card-body text-center p-4"><i class="fas fa-tasks fa-3x text-success mb-3"></i><h5 class="card-title">Persetujuan</h5><p class="card-text text-muted">Setujui atau tolak pengajuan peminjaman</p></div></div></a></div>
+    <div class="col-md-4 mb-4"><a href="{{ url_for('laporan') }}" class="text-decoration-none"><div class="card action-card h-100 animated fadeInUp" style="animation-delay: 0.2s"><div class="card-body text-center p-4"><i class="fas fa-file-pdf fa-3x text-danger mb-3"></i><h5 class="card-title">Laporan PDF</h5><p class="card-text text-muted">Cetak laporan bulanan otomatis</p></div></div></a></div>
+    {% else %}
+    <div class="col-md-4 mb-4"><a href="{{ url_for('barang') }}" class="text-decoration-none"><div class="card action-card h-100 animated fadeInUp"><div class="card-body text-center p-4"><i class="fas fa-list fa-3x text-primary mb-3"></i><h5 class="card-title">Daftar Barang</h5><p class="card-text text-muted">Lihat ketersediaan barang</p></div></div></a></div>
+    <div class="col-md-4 mb-4"><a href="{{ url_for('peminjaman') }}" class="text-decoration-none"><div class="card action-card h-100 animated fadeInUp" style="animation-delay: 0.1s"><div class="card-body text-center p-4"><i class="fas fa-file-alt fa-3x text-success mb-3"></i><h5 class="card-title">Form Peminjaman</h5><p class="card-text text-muted">Ajukan peminjaman barang</p></div></div></a></div>
+    <div class="col-md-4 mb-4"><a href="{{ url_for('riwayat') }}" class="text-decoration-none"><div class="card action-card h-100 animated fadeInUp" style="animation-delay: 0.2s"><div class="card-body text-center p-4"><i class="fas fa-history fa-3x text-info mb-3"></i><h5 class="card-title">Riwayat Peminjaman</h5><p class="card-text text-muted">Lihat riwayat peminjaman Anda</p></div></div></a></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Tambah Barang{% endblock %}
+{% block content %}
+<div class="row justify-content-center animated fadeIn">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5">
+                <h3 class="fw-bold mb-4 text-center text-primary"><i class="fas fa-plus-circle me-2"></i>Tambah Barang Baru</h3>
+                <form method="POST" action="{{ url_for('tambah_barang') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Barang</label>
+                        <input type="text" name="nama_barang" class="form-control" placeholder="Contoh: Proyektor Epson" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Jumlah Stok</label>
+                        <input type="number" name="jumlah" class="form-control" min="0" placeholder="0" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Kondisi Awal</label>
+                        <select name="kondisi" class="form-select" required>
+                            <option value="tersedia">Tersedia</option>
+                            <option value="dipinjam">Sedang Dipinjam</option>
+                            <option value="rusak">Rusak / Tidak Layak</option>
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Simpan Barang</button>
+                        <a href="{{ url_for('barang') }}" class="btn btn-outline-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Persetujuan Peminjaman{% endblock %}
+{% block content %}
+<div class="animated fadeIn">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold"><i class="fas fa-tasks me-2 text-success"></i>Persetujuan Peminjaman</h2>
+            <p class="text-muted">Kelola pengajuan peminjaman dari guru</p>
+        </div>
+    </div>
+    <div class="row">
+        {% for item in peminjaman_list %}
+        <div class="col-md-6 mb-4">
+            <div class="card barang-card h-100 animated fadeInUp">
+                <div class="card-header bg-warning text-dark"><h5 class="mb-0"><i class="fas fa-clock me-2"></i>Menunggu Persetujuan</h5></div>
+                <div class="card-body">
+                    <div class="mb-2"><strong><i class="fas fa-user me-2"></i>Nama Peminjam:</strong> {{ item.nama_guru }}</div>
+                    <div class="mb-2"><strong><i class="fas fa-box me-2"></i>Barang:</strong> {{ item.nama_barang }}</div>
+                    <div class="mb-2"><strong><i class="fas fa-cubes me-2"></i>Jumlah:</strong> {{ item.jumlah }} unit</div>
+                    <div class="row">
+                        <div class="col-6"><strong>Tgl Pinjam:</strong> {{ item.tgl_pinjam.strftime('%d/%m/%Y') }}</div>
+                        <div class="col-6"><strong>Tgl Kembali:</strong> {{ item.tgl_kembali.strftime('%d/%m/%Y') }}</div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white">
+                    <form method="POST" action="{{ url_for('proses_peminjaman', id=item.id_peminjaman, action='approve') }}" class="d-inline">
+                        <button type="submit" class="btn btn-success" onclick="return confirm('Setujui peminjaman ini?')"><i class="fas fa-check me-2"></i>Setujui</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('proses_peminjaman', id=item.id_peminjaman, action='reject') }}" class="d-inline">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Tolak peminjaman ini?')"><i class="fas fa-times me-2"></i>Tolak</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12"><div class="alert alert-success text-center"><i class="fas fa-check-circle me-2"></i>Tidak ada peminjaman yang menunggu persetujuan</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

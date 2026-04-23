@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Cetak Arsip{% endblock %}
+{% block content %}
+<div class="row justify-content-center animated fadeIn">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <h3 class="fw-bold mb-4 text-center"><i class="fas fa-archive me-2 text-primary"></i>Cetak Arsip Peminjaman</h3>
+                <form method="POST" action="{{ url_for('arsip') }}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Tanggal Mulai</label>
+                            <input type="date" name="start_date" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Tanggal Akhir</label>
+                            <input type="date" name="end_date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Filter Status</label>
+                        <select name="status" class="form-select">
+                            <option value="all">Semua Status</option>
+                            <option value="diajukan">Diajukan</option>
+                            <option value="disetujui">Disetujui</option>
+                            <option value="ditolak">Ditolak</option>
+                            <option value="dikembalikan">Dikembalikan</option>
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-file-pdf me-2"></i>Download Arsip PDF</button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Kembali</a>
+                    </div>
+                </form>
+                <div class="alert alert-info mt-4 mb-0">
+                    <i class="fas fa-info-circle me-2"></i> Arsip akan otomatis ter-generate sesuai rentang tanggal & status yang dipilih.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

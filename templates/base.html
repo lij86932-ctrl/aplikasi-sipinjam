@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiPinjam - {% block title %}{% endblock %}</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% if session.logged_in %}
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('dashboard') }}">
+                <i class="fas fa-boxes me-2"></i>SiPinjam Sekolah
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+    {% if session.user_type == 'admin' %}
+    <!-- ✅ MENU KHUSUS ADMIN (Tanpa Pengembalian) -->
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('dashboard') }}">
+            <i class="fas fa-home me-1"></i>Dashboard
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('barang') }}">
+            <i class="fas fa-box me-1"></i>Kelola Barang
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('persetujuan') }}">
+            <i class="fas fa-check-circle me-1"></i>Persetujuan
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('laporan') }}">
+            <i class="fas fa-file-pdf me-1"></i>Laporan
+        </a>
+    </li>
+    
+    {% else %}
+    <!-- ✅ MENU KHUSUS GURU (Dengan Pengembalian) -->
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('dashboard') }}">
+            <i class="fas fa-home me-1"></i>Dashboard
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('barang') }}">
+            <i class="fas fa-list me-1"></i>Daftar Barang
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('peminjaman') }}">
+            <i class="fas fa-file-alt me-1"></i>Form Peminjaman
+        </a>
+    </li>
+    <!-- ✅ Pengembalian HANYA untuk Guru -->
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('pengembalian') }}">
+            <i class="fas fa-undo-alt me-1"></i>Pengembalian
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('riwayat') }}">
+            <i class="fas fa-history me-1"></i>Riwayat
+        </a>
+    </li>
+    {% endif %}
+    
+    <!-- Dropdown Profil (Untuk Semua User) -->
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" 
+           data-bs-toggle="dropdown">
+            <i class="fas fa-user me-1"></i>{{ session.nama }}
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i>Profil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                <i class="fas fa-sign-out-alt me-2"></i>Keluar
+            </a></li>
+        </ul>
+    </li>
+</ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Main Content -->
+    <div class="{% if session.logged_in %}main-content{% endif %}">
+        <div class="container mt-5 pt-5">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 SiPinjam - Sistem Peminjaman Barang Sekolah. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

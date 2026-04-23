@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Form Peminjaman{% endblock %}
+{% block content %}
+<div class="row justify-content-center animated fadeIn">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-5">
+                <h3 class="fw-bold mb-4 text-center"><i class="fas fa-file-alt me-2 text-primary"></i>Form Peminjaman Barang</h3>
+                <form method="POST" action="{{ url_for('peminjaman') }}">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Pilih Barang</label>
+                        <select name="id_barang" class="form-select" required>
+                            <option value="">-- Pilih Barang --</option>
+                            {% for barang in barang_list %}
+                            <option value="{{ barang.id_barang }}">{{ barang.nama_barang }} (Tersedia: {{ barang.jumlah }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">Tanggal Pinjam</label>
+                            <input type="date" name="tgl_pinjam" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">Tanggal Kembali</label>
+                            <input type="date" name="tgl_kembali" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Jumlah Barang</label>
+                        <input type="number" name="jumlah" class="form-control" min="1" max="10" required>
+                        <small class="text-muted">Maksimal 10 barang per peminjaman</small>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-paper-plane me-2"></i>Ajukan Peminjaman</button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Kembali</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.querySelector('input[name="tgl_pinjam"]').min = new Date().toISOString().split('T')[0];
+document.querySelector('input[name="tgl_kembali"]').min = new Date().toISOString().split('T')[0];
+</script>
+{% endblock %}

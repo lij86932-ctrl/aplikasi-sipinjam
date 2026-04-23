@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Pengembalian Barang{% endblock %}
+
+{% block content %}
+<div class="animated fadeIn">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold"><i class="fas fa-undo-alt me-2 text-success"></i>Pengembalian Barang</h2>
+            <p class="text-muted">Kembalikan barang yang sedang Anda pinjam</p>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for item in data_pinjam %}
+        <div class="col-md-6 mb-4">
+           <div class="card barang-card h-100 animated fadeInUp">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-hand-holding me-2"></i>Sedang Dipinjam</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2"><strong><i class="fas fa-box me-2"></i>Barang:</strong> {{ item.nama_barang }}</div>
+                    <div class="mb-2"><strong><i class="fas fa-cubes me-2"></i>Jumlah:</strong> {{ item.jumlah }} unit</div>
+                    <div class="mb-2"><strong><i class="fas fa-calendar me-2"></i>Pinjam:</strong> {{ item.tgl_pinjam.strftime('%d/%m/%Y') }}</div>
+                    <div class="mb-0"><strong><i class="fas fa-hourglass-end me-2"></i>Batas Kembali:</strong> {{ item.tgl_kembali.strftime('%d/%m/%Y') }}</div>
+                </div>
+                <div class="card-footer bg-white">
+                    <form method="POST" action="{{ url_for('pengembalian') }}">
+                        <input type="hidden" name="id_peminjaman" value="{{ item.id_peminjaman }}">
+                        <input type="hidden" name="id_barang" value="{{ item.id_barang }}">
+                        <input type="hidden" name="jumlah" value="{{ item.jumlah }}">
+                        <button type="submit" class="btn btn-success w-100" onclick="return confirm('Yakin mengembalikan barang ini?')">
+                            <i class="fas fa-check-circle me-2"></i>Kembalikan Barang
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info text-center py-4">
+                <i class="fas fa-smile fa-2x mb-2 d-block"></i>
+                Tidak ada barang yang sedang Anda pinjam. Terima kasih!
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

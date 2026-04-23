@@ -1,0 +1,9 @@
+Flask==2.2.5
+Flask-MySQLdb==1.0.1
+Werkzeug==2.2.3
+reportlab==4.0.7
+
+
+
+
+

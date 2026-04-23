@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Riwayat Peminjaman{% endblock %}
+{% block content %}
+<div class="animated fadeIn">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold"><i class="fas fa-history me-2 text-primary"></i>Riwayat Peminjaman</h2>
+            <p class="text-muted">Daftar riwayat transaksi Anda</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No</th><th>Tgl Pinjam</th><th>Tgl Kembali</th>
+                            {% if session.user_type == 'guru' %}<th>Barang</th>{% else %}<th>Peminjam</th><th>Barang</th>{% endif %}
+                            <th>Jumlah</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in riwayat_list %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ item.tgl_pinjam.strftime('%d/%m/%Y') }}</td>
+                            <td>{{ item.tgl_kembali.strftime('%d/%m/%Y') if item.tgl_kembali else '-' }}</td>
+                            {% if session.user_type == 'guru' %}<td>{{ item.nama_barang }}</td>{% else %}<td>{{ item.nama_guru }}</td><td>{{ item.nama_barang }}</td>{% endif %}
+                            <td>{{ item.jumlah }}</td>
+                            <td><span class="badge bg-{{ 'success' if item.status == 'disetujui' else 'warning' if item.status == 'diajukan' else 'danger' if item.status == 'ditolak' else 'info' }}">{{ item.status|upper }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" class="text-center text-muted py-4"><i class="fas fa-inbox fa-2x mb-2 d-block"></i>Belum ada riwayat peminjaman</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

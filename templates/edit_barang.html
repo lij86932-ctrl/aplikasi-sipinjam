@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Edit Barang{% endblock %}
+{% block content %}
+<div class="row justify-content-center animated fadeIn">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5">
+                <h3 class="fw-bold mb-4 text-center text-warning"><i class="fas fa-edit me-2"></i>Edit Data Barang</h3>
+                <form method="POST" action="{{ url_for('edit_barang', id=barang.id_barang) }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Barang</label>
+                        <input type="text" name="nama_barang" class="form-control" value="{{ barang.nama_barang }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Jumlah Stok</label>
+                        <input type="number" name="jumlah" class="form-control" value="{{ barang.jumlah }}" min="0" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Kondisi</label>
+                        <select name="kondisi" class="form-select" required>
+                            <option value="tersedia" {% if barang.kondisi=='tersedia' %}selected{% endif %}>Tersedia</option>
+                            <option value="dipinjam" {% if barang.kondisi=='dipinjam' %}selected{% endif %}>Sedang Dipinjam</option>
+                            <option value="rusak" {% if barang.kondisi=='rusak' %}selected{% endif %}>Rusak</option>
+                        </select>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning text-white"><i class="fas fa-sync-alt me-2"></i>Update Barang</button>
+                        <a href="{{ url_for('barang') }}" class="btn btn-outline-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
